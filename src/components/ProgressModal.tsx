@@ -24,6 +24,9 @@ export const ProgressModal: React.FC<ProgressModalProps> = ({
   const completed = progress.completedLessons.length;
   const percent = Math.round((completed / total) * 100);
 
+  const htmlTotal = lessonsByTrack.html.length;
+  const cssTotal = lessonsByTrack.css.length;
+  const jsTotal = lessonsByTrack.js.length;
   const htmlCount = lessonsByTrack.html.filter((l) => progress.completedLessons.includes(l.id)).length;
   const cssCount = lessonsByTrack.css.filter((l) => progress.completedLessons.includes(l.id)).length;
   const jsCount = lessonsByTrack.js.filter((l) => progress.completedLessons.includes(l.id)).length;
@@ -99,11 +102,11 @@ export const ProgressModal: React.FC<ProgressModalProps> = ({
                 Phần 1: HTML Cơ Bản
               </span>
               <span className="text-xs text-slate-500 dark:text-slate-400">
-                11 bài học cốt lõi
+                {htmlTotal} bài học cốt lõi
               </span>
             </div>
             <span className="font-mono text-sm font-semibold text-slate-800 dark:text-slate-200">
-              {htmlCount}/11 bài
+              {htmlCount}/{htmlTotal} bài
             </span>
           </div>
 
@@ -114,11 +117,11 @@ export const ProgressModal: React.FC<ProgressModalProps> = ({
                 Phần 2: CSS Giao Diện
               </span>
               <span className="text-xs text-slate-500 dark:text-slate-400">
-                11 bài học định dạng & bố cục
+                {cssTotal} bài học định dạng & bố cục
               </span>
             </div>
             <span className="font-mono text-sm font-semibold text-slate-800 dark:text-slate-200">
-              {cssCount}/11 bài
+              {cssCount}/{cssTotal} bài
             </span>
           </div>
 
@@ -129,11 +132,11 @@ export const ProgressModal: React.FC<ProgressModalProps> = ({
                 Phần 3: JavaScript Tương Tác
               </span>
               <span className="text-xs text-slate-500 dark:text-slate-400">
-                12 bài học tư duy & tương tác DOM
+                {jsTotal} bài học tư duy & tương tác DOM
               </span>
             </div>
             <span className="font-mono text-sm font-semibold text-slate-800 dark:text-slate-200">
-              {jsCount}/12 bài
+              {jsCount}/{jsTotal} bài
             </span>
           </div>
         </div>

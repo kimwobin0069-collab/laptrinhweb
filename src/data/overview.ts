@@ -17,11 +17,11 @@ export const tracksInfo: Record<string, TrackInfo> = {
     id: 'css',
     name: 'CSS',
     title: 'Giao Diện & Thẩm Mỹ (CSS3)',
-    shortDescription: '11 bài học về màu sắc, phông chữ, CSS Box Model, bộ chọn nâng cao, hiệu ứng liên kết, Flexbox và quy trình triển khai hosting.',
+    shortDescription: '12 bài học về màu sắc, phông chữ, đơn vị đo, CSS Box Model, bộ chọn (ID/Class, ưu tiên, lớp giả, lớp neo), hiệu ứng liên kết, Flexbox và CSS Framework.',
     color: '#0284c7', // sky
     badgeBg: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-200',
     borderColor: 'border-sky-500',
-    totalLessons: 11,
+    totalLessons: 12,
     prerequisites: 'Đã hoàn thành phần kiến thức HTML cơ bản.',
     summary: 'CSS thổi hồn vẻ đẹp hiện đại, bố cục khoa học và màu sắc sinh động cho trang web. Bạn sẽ học cách làm cho trang web tương thích mượt mà trên cả máy tính lẫn điện thoại.'
   },
@@ -51,10 +51,10 @@ export const roadmapSteps = [
   {
     step: 2,
     title: 'Chặng 2: Trang Trí & Dàn Trang Bằng CSS',
-    description: 'Khoác áo mới cho khung xương HTML. Nắm vững mô hình hộp Box Model, kiểm soát kích thước với border-box, tạo menu ngang và dàn bố cục hiện đại với Flexbox.',
-    focus: '11 bài học • Thời gian gợi ý: 3-4 tuần',
+    description: 'Khoác áo mới cho khung xương HTML. Nắm vững đơn vị đo tuyệt đối/tương đối, mô hình hộp Box Model, ID/Class, mức độ ưu tiên, lớp giả, lớp neo, dàn bố cục Flexbox và làm quen CSS Framework.',
+    focus: '12 bài học • Thời gian gợi ý: 3-4 tuần',
     trackId: 'css',
-    highlights: ['CSS Box Model', 'Hiệu ứng liên kết hover/active', 'Menu ngang từ thẻ ul', 'Bố cục Flexbox', 'Quy trình xuất bản web lên hosting']
+    highlights: ['Đơn vị đo & Box Model', 'ID/Class, ưu tiên, lớp giả & lớp neo', 'Bố cục Flexbox & CSS Grid', 'Triển khai hosting', 'Giới thiệu CSS Framework']
   },
   {
     step: 3,

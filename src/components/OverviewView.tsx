@@ -3,7 +3,7 @@ import { SeasonalAccent, SeasonalBotanical } from '../seasonal/SeasonalEffects';
 import { TechnologyLogo } from './TechnologyLogo';
 import { tracksInfo, roadmapSteps, studyTips } from '../data/overview';
 import { TrackId, UserProgress } from '../types/lesson';
-import { lessonsByTrack } from '../data/lessons';
+import { allLessons, lessonsByTrack } from '../data/lessons';
 import { IconArrowRight, IconCheckCircle } from './Icons';
 import { formatContent } from '../utils/contentFormatter';
 
@@ -21,7 +21,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onStartTrack, progre
         <h1>Từ dòng code đầu tiên.<br/><span>Đến website của bạn.</span></h1>
         <p>Hiểu lý thuyết bằng hình ảnh, tự tay viết mã và nhìn thấy kết quả. Khám phá <span className="tech-html">HTML</span>, <span className="tech-css">CSS</span> và <span className="tech-js">JavaScript</span> theo cách của bạn.</p>
         <button className="primary-action" onClick={() => onStartTrack('html')}>Bắt đầu học HTML <SeasonalAccent placement="button" variant={0}/><IconArrowRight size={18}/></button>
-        <div className="hero-facts"><span><b>34</b> bài học</span><span><b>03</b> chặng khám phá</span><span>Thực hành ngay trên web</span></div>
+        <div className="hero-facts"><span><b>{allLessons.length}</b> bài học</span><span><b>03</b> chặng khám phá</span><span>Thực hành ngay trên web</span></div>
       </div>
       <div className="hero-visual"><img src="/images/web-layers.png" alt="Ba lớp HTML, CSS và JavaScript kết hợp tạo thành một trang web"/><div className="visual-caption"><span className="status-dot"/> Học bằng cách tạo ra.</div></div>
     </section>

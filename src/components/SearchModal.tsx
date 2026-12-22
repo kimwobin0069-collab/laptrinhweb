@@ -11,12 +11,12 @@ interface SearchModalProps {
 
 const suggestedKeywords = [
   'HTML cơ bản',
-  'Tạo bảng',
+  'Đơn vị đo',
+  'Lớp giả',
   'CSS Box Model',
   'Flexbox',
-  'Biến let const',
+  'CSS Framework',
   'Điều khiển DOM',
-  'Biểu mẫu form',
 ];
 
 export const SearchModal: React.FC<SearchModalProps> = ({

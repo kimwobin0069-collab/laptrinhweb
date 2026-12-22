@@ -31,7 +31,6 @@ interface TrackSectionConfig {
   id: TrackId;
   title: string;
   shortTitle: string;
-  badge: string;
   badgeBg: string;
 }
 
@@ -40,21 +39,18 @@ const trackConfigs: TrackSectionConfig[] = [
     id: 'html',
     title: 'Phần 1: HTML Cơ Bản',
     shortTitle: 'HTML',
-    badge: '11 bài',
     badgeBg: 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300',
   },
   {
     id: 'css',
     title: 'Phần 2: CSS Giao Diện',
     shortTitle: 'CSS',
-    badge: '11 bài',
     badgeBg: 'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300',
   },
   {
     id: 'js',
     title: 'Phần 3: JavaScript Tương Tác',
     shortTitle: 'JavaScript',
-    badge: '12 bài',
     badgeBg: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
   },
 ];
@@ -160,7 +156,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     {completedCount}/{totalCount}
                   </span>
                   <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${track.badgeBg}`}>
-                    {track.badge}
+                    {totalCount} bài
                   </span>
                 </div>
               </button>

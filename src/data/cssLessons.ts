@@ -211,13 +211,14 @@ export const cssLessons: Lesson[] = [
     id: 'css-3',
     track: 'css',
     order: 3,
-    title: 'Định kiểu font chữ và văn bản',
+    title: 'Định kiểu font chữ, văn bản và đơn vị đo',
     slug: 'dinh-kieu-font-chu-va-van-ban',
-    description: 'Làm chủ các thuộc tính typography: font-family, font-size, font-weight, color, text-align, line-height, text-decoration và font dự phòng tiếng Việt.',
-    estimatedMinutes: 20,
+    description: 'Làm chủ các thuộc tính typography (font-family, font-size, font-weight, color, text-align, line-height, text-decoration) cùng hệ thống đơn vị đo tuyệt đối (px, pt, cm, mm, in) và đơn vị đo tương đối (%, em, rem, vw, vh).',
+    estimatedMinutes: 30,
     objectives: [
       'Sử dụng chính xác các thuộc tính định kiểu chữ: font-family, font-size, font-weight, font-style.',
       'Làm chủ các thuộc tính căn chỉnh văn bản: color, text-align, line-height, text-decoration.',
+      'Phân biệt và vận dụng đúng đơn vị đo tuyệt đối (px, pt, cm, mm, in) và đơn vị đo tương đối (%, em, rem, vw, vh).',
       'Thiết lập danh sách phông chữ dự phòng (Fallback Fonts) hỗ trợ tiếng Việt mượt mà.'
     ],
     sections: [
@@ -232,7 +233,22 @@ export const cssLessons: Lesson[] = [
           'font-size: Kích thước chữ (đơn vị thông dụng: px, rem, em). Cỡ chữ chuẩn cho nội dung bài đọc thường từ 16px đến 18px.',
           'font-weight: Độ đậm của chữ (normal - bình thường 400, bold - in đậm 700).',
           'font-style: Kiểu chữ (normal - thẳng đứng, italic - in nghiêng).'
-        ]
+        ],
+        example: {
+          id: 'mini-css-font',
+          title: 'Ví dụ: Thử nghiệm các thuộc tính phông chữ',
+          caption: 'So sánh phông chữ có chân (serif), không chân (sans-serif), độ đậm và kiểu nghiêng:',
+          code: `<style>
+  .chu-khong-chan { font-family: 'Segoe UI', Arial, sans-serif; font-size: 18px; font-weight: 700; }
+  .chu-co-chan { font-family: 'Times New Roman', Georgia, serif; font-size: 18px; font-style: italic; }
+  .chu-ma-lenh { font-family: 'Courier New', monospace; font-size: 15px; background: #f1f5f9; padding: 4px 8px; }
+</style>
+
+<p class="chu-khong-chan">Tiêu đề hiện đại dùng phông sans-serif in đậm (700).</p>
+<p class="chu-co-chan">Trích dẫn văn học dùng phông serif in nghiêng (italic).</p>
+<p class="chu-ma-lenh">console.log("Đoạn mã dùng phông monospace đều nét");</p>`,
+          explanation: 'Mỗi họ phông chữ tạo sắc thái khác nhau: sans-serif gọn gàng cho giao diện web, serif cổ điển như sách báo, còn monospace có độ rộng ký tự bằng nhau phù hợp cho mã nguồn.'
+        }
       },
       {
         id: 'nhom-thuoc-tinh-text',
@@ -251,10 +267,99 @@ export const cssLessons: Lesson[] = [
             ['letter-spacing', '0.5px, 1px', 'Khoảng cách giãn giữa các ký tự chữ']
           ]
         },
+        example: {
+          id: 'mini-css-text',
+          title: 'Ví dụ: Căn lề, giãn dòng và trang trí văn bản',
+          caption: 'Quan sát tác dụng của text-align, line-height, text-decoration và letter-spacing:',
+          code: `<style>
+  .tieu-de-mau { text-align: center; color: #1d4ed8; letter-spacing: 1px; text-transform: uppercase; }
+  .doan-doc { line-height: 1.7; text-align: justify; color: #334155; }
+  .gia-cu { text-decoration: line-through; color: #94a3b8; }
+  .khong-gach { text-decoration: none; color: #0284c7; font-weight: bold; }
+</style>
+
+<h3 class="tieu-de-mau">Thông báo học tập</h3>
+<p class="doan-doc">
+  Nhờ có thuộc tính <strong>line-height: 1.7</strong> và <strong>text-align: justify</strong>, đoạn văn bản dài được giãn dòng thoáng mắt và căn thẳng hai lề trái phải gọn gàng.
+</p>
+<p>Học phí ưu đãi: <span class="gia-cu">500.000đ</span> → <strong>Miễn phí cho học sinh</strong> | <a href="#" class="khong-gach">Xem chi tiết</a></p>`,
+          explanation: 'text-decoration: line-through dùng để gạch ngang giá cũ, còn text-decoration: none xóa bỏ đường gạch chân mặc định của thẻ <a>.'
+        },
         callout: {
           type: 'tip',
           title: 'Quy tắc vàng về line-height',
           content: 'Đối với các đoạn văn dài của học liệu, hãy luôn đặt line-height: 1.6 (gấp 1.6 lần cỡ chữ). Khoảng cách này đã được các nhà nghiên cứu chứng minh là giúp mắt người đọc không bị mỏi khi nhìn màn hình lâu.'
+        }
+      },
+      {
+        id: 'don-vi-do-tuyet-doi-tuong-doi',
+        title: '3. Đơn vị đo tuyệt đối và đơn vị đo tương đối trong CSS',
+        paragraphs: [
+          'Khi khai báo kích thước cho chữ (`font-size`), chiều rộng (`width`), chiều cao (`height`), khoảng đệm (`padding`) hay lề (`margin`), CSS cung cấp hai nhóm đơn vị đo chính: **Đơn vị đo tuyệt đối** (kích thước cố định) và **Đơn vị đo tương đối** (tự co giãn theo ngữ cảnh).'
+        ],
+        tables: [
+          {
+            caption: 'Nhóm 1: Đơn vị đo tuyệt đối (Absolute Units) — Kích thước cố định',
+            headers: ['Đơn vị', 'Tên đầy đủ', 'Quy đổi & Đặc điểm', 'Trường hợp sử dụng'],
+            rows: [
+              ['`px`', 'Pixel (Điểm ảnh)', '`1px = 1/96 inch` — kích thước cố định trên màn hình', 'Phổ biến nhất cho viền (`border: 1px`), bo góc (`border-radius`), bóng đổ'],
+              ['`pt`', 'Point (Điểm in ấn)', '`1pt = 1/72 inch` (quen thuộc trong Microsoft Word)', 'Dùng cho tài liệu định dạng bản in (`@media print`)'],
+              ['`pc`', 'Pica', '`1pc = 12pt`', 'Ít dùng trên web, chủ yếu trong chế bản in ấn'],
+              ['`cm` / `mm`', 'Centimet / Milimet', 'Đơn vị đo độ dài vật lý ngoài thực tế (`1cm = 10mm`)', 'Thiết kế phiếu in hoặc chứng nhận cần đúng kích thước giấy A4'],
+              ['`in`', 'Inch', '`1in = 2.54cm = 96px`', 'Đo lường kích thước trang in chuẩn quốc tế']
+            ]
+          },
+          {
+            caption: 'Nhóm 2: Đơn vị đo tương đối (Relative Units) — Co giãn linh hoạt',
+            headers: ['Đơn vị', 'Phụ thuộc vào đâu?', 'Ý nghĩa thực tế', 'Trường hợp sử dụng'],
+            rows: [
+              ['`%`', 'Kích thước phần tử cha trực tiếp', '`width: 50%` nghĩa là rộng bằng một nửa khung cha', 'Chia tỷ lệ chiều rộng cột, ảnh co giãn theo khung chứa'],
+              ['`em`', 'Cỡ chữ (`font-size`) của phần tử cha (hoặc chính nó)', 'Nếu cha có `font-size: 20px` thì `1.5em = 30px`', 'Khoảng đệm `padding`/`margin` tỷ lệ theo cỡ chữ của nút bấm'],
+              ['`rem`', 'Cỡ chữ gốc của thẻ `<html>` (Root em)', 'Mặc định trình duyệt `<html>` là `16px`, nên `1rem = 16px`, `1.5rem = 24px`', 'Khuyên dùng cho `font-size` và khoảng cách toàn trang để không bị nhân dồn'],
+              ['`vw`', 'Chiều rộng khung nhìn trình duyệt (Viewport Width)', '`1vw = 1%` chiều rộng cửa sổ (`100vw` = trọn chiều ngang)', 'Tiêu đề co giãn theo màn hình, banner toàn chiều ngang'],
+              ['`vh`', 'Chiều cao khung nhìn trình duyệt (Viewport Height)', '`1vh = 1%` chiều cao cửa sổ (`100vh` = cao bằng trọn màn hình)', 'Phần mở đầu (Hero section) cao đúng 1 màn hình (`min-height: 100vh`)']
+            ]
+          }
+        ],
+        example: {
+          id: 'mini-css-units',
+          title: 'Ví dụ: So sánh px, em, rem, % và vw trong thực tế',
+          caption: 'Quan sát sự khác biệt giữa đơn vị cố định (px) và các đơn vị tương đối (rem, em, %, vw):',
+          code: `<style>
+  html { font-size: 16px; } /* Gốc 1rem = 16px */
+  .hop-cha {
+    width: 80%;             /* Luôn chiếm 80% chiều ngang màn hình */
+    font-size: 20px;        /* Cỡ chữ của cha là 20px */
+    background: #eff6ff;
+    border: 2px solid #3b82f6;
+    padding: 1rem;          /* = 16px (theo thẻ html) */
+    border-radius: 8px;     /* Đơn vị tuyệt đối px cho bo góc */
+  }
+  .chu-px { font-size: 16px; }
+  .chu-rem { font-size: 1.25rem; color: #1d4ed8; } /* = 1.25 * 16px = 20px (theo html) */
+  .chu-em { font-size: 1.25em; color: #059669; }   /* = 1.25 * 20px = 25px (theo .hop-cha) */
+  .thanh-tien-do {
+    width: 60%;             /* 60% chiều rộng của .hop-cha */
+    height: 12px;
+    background: #2563eb;
+    margin-top: 8px;
+  }
+  .tieu-de-vw { font-size: 3vw; color: #7c3aed; margin-top: 12px; }
+</style>
+
+<div class="hop-cha">
+  <p class="chu-px">Chữ cố định 16px (tuyệt đối)</p>
+  <p class="chu-rem">Chữ 1.25rem = 20px (tính theo thẻ gốc html 16px)</p>
+  <p class="chu-em">Chữ 1.25em = 25px (tính theo cỡ chữ 20px của .hop-cha!)</p>
+  <div class="thanh-tien-do" title="60% chiều rộng khung cha"></div>
+</div>
+<p class="tieu-de-vw">Chữ dùng 3vw (thử kéo giãn cửa sổ để thấy chữ tự to/nhỏ theo!)</p>`,
+          explanation: 'Cùng hệ số 1.25 nhưng 1.25rem bằng 20px (vì tính theo html = 16px), còn 1.25em lại vọt lên 25px (vì tính theo .hop-cha = 20px). Khung .hop-cha rộng 80% và thanh tiến độ rộng 60% sẽ tự co giãn mượt theo kích thước cửa sổ.'
+        },
+        callout: {
+          type: 'tip',
+          title: 'Mẹo chọn đơn vị đo chuẩn chuyên nghiệp',
+          content: '- Dùng `px` cho các chi tiết sắc nét không cần phóng to: `border: 1px`, `border-radius: 8px`, `box-shadow`.\n- Dùng `rem` cho `font-size`, `padding`, `margin` để toàn bộ giao diện phóng to/thu nhỏ đồng bộ khi người dùng chỉnh cỡ chữ trình duyệt.\n- Dùng `%`, `vw`, `vh` cho chiều rộng/cao của bố cục để trang web hiển thị đẹp trên cả laptop lẫn điện thoại.'
         }
       }
     ],
@@ -321,12 +426,17 @@ export const cssLessons: Lesson[] = [
         mistake: 'Đặt line-height quá hẹp (ví dụ: line-height: 1;).',
         cause: 'Làm các dòng chữ dính sát vào nhau, các chữ có dấu mũ như "ô", "ê" bị đè lên dòng trên.',
         solution: 'Nên đặt line-height từ 1.5 đến 1.7 cho nội dung bài viết.'
+      },
+      {
+        mistake: 'Nhầm lẫn giữa đơn vị tương đối `em` và `rem` khi lồng nhiều thẻ.',
+        cause: '`em` tính theo cỡ chữ của thẻ cha nên nếu lồng 3 cấp cùng `1.5em`, chữ sẽ phóng to thành `1.5 × 1.5 × 1.5 = 3.375` lần.',
+        solution: 'Dùng `rem` cho cỡ chữ tổng thể để luôn quy chiếu thống nhất về thẻ gốc `<html>`.'
       }
     ],
     keyTakeaways: [
       'font-family quy định kiểu chữ, luôn kèm phông chữ dự phòng generic (sans-serif hoặc serif) ở cuối.',
       'line-height từ 1.5 đến 1.7 giúp bài viết thoáng đãng và dễ đọc.',
-      'text-decoration: none thường dùng để loại bỏ đường gạch chân mặc định của thẻ liên kết <a>.'
+      'Đơn vị đo tuyệt đối (`px`, `pt`, `cm`, `mm`, `in`) giữ kích thước cố định; đơn vị đo tương đối (`%`, `em`, `rem`, `vw`, `vh`) tự co giãn theo thẻ cha, gốc `<html>` hoặc khung nhìn trình duyệt.'
     ]
   },
   {
@@ -455,47 +565,242 @@ export const cssLessons: Lesson[] = [
     order: 5,
     title: 'Định kiểu bằng bộ chọn',
     slug: 'dinh-kieu-bang-bo-chon',
-    description: 'Tìm hiểu sâu các bộ chọn: thẻ, class, id, gom nhóm, bộ chọn con cháu, giả trạng thái hover/focus, cùng nguyên lý kế thừa và độ ưu tiên (Specificity).',
-    estimatedMinutes: 25,
+    description: 'Làm chủ bộ chọn thẻ, Class (.class) và ID (#id), bộ chọn kết hợp, lớp giả (Pseudo-classes), lớp neo (Anchor Pseudo-classes & :target), cùng nguyên tắc tính mức độ ưu tiên (Specificity).',
+    estimatedMinutes: 30,
     objectives: [
-      'Sử dụng linh hoạt bộ chọn thẻ, bộ chọn lớp (.class) và bộ chọn định danh (#id).',
-      'Viết được bộ chọn gom nhóm và bộ chọn phân cấp con cháu (Descendant Selector).',
-      'Hiểu rõ quy tắc kế thừa CSS và thứ bậc độ ưu tiên (Specificity) khi có xung đột kiểu dáng.'
+      'Phân biệt và sử dụng linh hoạt bộ chọn thẻ, bộ chọn lớp (.class) và bộ chọn định danh (#id).',
+      'Viết được bộ chọn gom nhóm và bộ chọn phân cấp kết hợp (con cháu, con trực tiếp, anh em liền kề).',
+      'Vận dụng lớp giả (:hover, :focus, :nth-child, :checked) và lớp neo (:link, :visited, :hover, :active, :target) cùng phân biệt với phần tử giả (::before, ::after).',
+      'Tính toán chính xác mức độ ưu tiên (Specificity) và quy tắc xếp tầng (Cascading) khi xảy ra xung đột CSS.'
     ],
     sections: [
       {
-        id: 'cac-bo-chon-co-ban',
-        title: '1. Các bộ chọn cơ bản và phân cấp',
+        id: 'id-va-class',
+        title: '1. Bộ chọn thẻ, Class (.class) và ID (#id)',
         paragraphs: [
-          'Bộ chọn (Selector) là chiếc chìa khóa giúp bạn chọn chính xác phần tử HTML nào cần định dạng:'
+          'Bộ chọn (Selector) là chiếc chìa khóa giúp CSS chọn chính xác phần tử HTML nào cần áp dụng kiểu dáng. Ba bộ chọn nền tảng quan trọng nhất gồm bộ chọn thẻ, **Class** và **ID**:'
         ],
         table: {
-          caption: 'Bảng các bộ chọn CSS thường dùng',
-          headers: ['Bộ chọn', 'Cú pháp', 'Phần tử được chọn', 'Ví dụ'],
+          caption: 'So sánh Bộ chọn thẻ, Class (.class) và ID (#id)',
+          headers: ['Loại bộ chọn', 'Cú pháp CSS', 'Cách gắn vào HTML', 'Quy tắc & Mục đích sử dụng'],
           rows: [
-            ['Bộ chọn thẻ', 'p, h1, div', 'Mọi thẻ HTML có tên đó', 'p { color: red; }'],
-            ['Bộ chọn lớp', '.ten-lop', 'Mọi phần tử có class="ten-lop"', '.btn { padding: 8px; }'],
-            ['Bộ chọn định danh', '#ten-id', 'Phần tử DUY NHẤT có id="ten-id"', '#header { height: 60px; }'],
-            ['Bộ chọn gom nhóm', 'h1, h2, h3', 'Nhiều phần tử cùng chung 1 kiểu', 'h1, h2 { font-weight: bold; }'],
-            ['Bộ chọn con cháu', 'cha con', 'Phần tử con nằm bên trong phần tử cha', '.nav a { color: white; }'],
-            ['Bộ chọn trạng thái', ':hover, :focus', 'Phần tử khi rê chuột hoặc nhận tiêu điểm', 'button:hover { opacity: 0.9; }']
+            ['Bộ chọn thẻ', '`p`, `h1`, `div`', '`<p>...</p>`', 'Áp dụng cho TẤT CẢ các thẻ HTML cùng tên trên trang (ưu tiên thấp: 1 điểm)'],
+            ['Bộ chọn Class', '`.ten-lop` (dấu chấm `.`)', '`class="ten-lop"`', 'Tái sử dụng cho NHIỀU phần tử khác nhau. Một thẻ có thể gắn nhiều class cách nhau bằng dấu cách (ví dụ `class="nut nut-xanh"`). (10 điểm)'],
+            ['Bộ chọn ID', '`#ten-id` (dấu thăng `#`)', '`id="ten-id"`', 'Định danh DUY NHẤT cho 1 phần tử trên toàn trang web, đồng thời làm điểm neo cho liên kết `#ten-id`. (100 điểm)']
           ]
+        },
+        example: {
+          id: 'mini-css-id-class',
+          title: 'Ví dụ: Phân biệt Thẻ, nhiều Class và ID duy nhất',
+          caption: 'Quan sát cách gắn nhiều class lên cùng một thẻ và dùng #id cho khối đặc biệt:',
+          code: `<style>
+  /* 1. Bộ chọn thẻ: áp dụng chung cho mọi đoạn văn */
+  p { color: #475569; font-family: sans-serif; }
+
+  /* 2. Bộ chọn Class: dùng lại nhiều lần, ghép được nhiều class */
+  .hop-thong-tin { padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 8px; }
+  .nen-xanh { background-color: #eff6ff; border-color: #3b82f6; color: #1e40af; }
+  .chu-dam { font-weight: bold; }
+
+  /* 3. Bộ chọn ID: chỉ dùng cho duy nhất 1 phần tử trên trang */
+  #bang-chinh {
+    background-color: #fef3c7;
+    border-left: 5px solid #d97706;
+    color: #92400e;
+  }
+</style>
+
+<p>Đoạn 1: Chỉ chịu tác động của bộ chọn thẻ p.</p>
+<p class="hop-thong-tin">Đoạn 2: Dùng 1 class (.hop-thong-tin).</p>
+<p class="hop-thong-tin nen-xanh chu-dam">Đoạn 3: Kết hợp 3 class cùng lúc (.hop-thong-tin .nen-xanh .chu-dam).</p>
+<p id="bang-chinh" class="hop-thong-tin">Đoạn 4: Dùng ID duy nhất (#bang-chinh) kết hợp khung .hop-thong-tin.</p>`,
+          explanation: 'Một thẻ HTML có thể nhận nhiều class (ví dụ class="hop-thong-tin nen-xanh chu-dam") để ghép nhiều kiểu dáng lại với nhau. Ngược lại, mỗi giá trị id chỉ được xuất hiện đúng 1 lần trên trang.'
+        }
+      },
+      {
+        id: 'cac-bo-chon-co-ban',
+        title: '2. Bộ chọn gom nhóm và bộ chọn kết hợp (Combinators)',
+        paragraphs: [
+          'Ngoài chọn đơn lẻ, CSS cho phép bạn kết hợp nhiều bộ chọn để nhắm trúng phần tử theo mối quan hệ cha - con hoặc anh em trong cây HTML:'
+        ],
+        table: {
+          caption: 'Bảng các bộ chọn kết hợp thường dùng',
+          headers: ['Tên bộ chọn', 'Cú pháp', 'Ý nghĩa', 'Ví dụ'],
+          rows: [
+            ['Gom nhóm', '`A, B`', 'Áp dụng chung kiểu cho nhiều bộ chọn', '`h1, h2, .tieu-de { color: navy; }`'],
+            ['Lồng điều kiện', '`the.lop`', 'Thẻ đó VÀ phải có class tương ứng', '`p.canh-bao { color: red; }`'],
+            ['Con cháu (Descendant)', '`cha con`', 'Mọi phần tử con/cháu nằm bên trong `cha`', '`.menu a { text-decoration: none; }`'],
+            ['Con trực tiếp (Child)', '`cha > con`', 'Chỉ phần tử con CẤP 1 trực tiếp của `cha`', '`.hop > p { font-weight: bold; }`'],
+            ['Anh em liền kề', '`A + B`', 'Phần tử `B` đứng ngay liền sau `A` cùng cấp', '`h3 + p { color: #0369a1; }`']
+          ]
+        },
+        example: {
+          id: 'mini-css-combinators',
+          title: 'Ví dụ: Bộ chọn con cháu ( ), con trực tiếp (>) và liền kề (+)',
+          caption: 'Phân biệt thẻ <p> là con trực tiếp của .khung với thẻ <p> nằm lồng sâu bên trong:',
+          code: `<style>
+  .khung > p { color: #16a34a; font-weight: bold; } /* Chỉ p là con trực tiếp của .khung */
+  .khung span { background: #fef08a; padding: 2px 4px; } /* Mọi span bên trong .khung */
+  h4 + p { border-left: 3px solid #2563eb; padding-left: 8px; } /* p đứng ngay sau h4 */
+</style>
+
+<div class="khung">
+  <h4>Tiêu đề mục</h4>
+  <p>Đoạn A: Con trực tiếp của .khung VÀ đứng ngay sau h4 (chữ xanh lá + viền trái).</p>
+  <div>
+    <p>Đoạn B: Nằm lồng trong div con nên KHÔNG phải con trực tiếp của .khung, nhưng <span>chữ span này</span> vẫn nhận nền vàng!</p>
+  </div>
+</div>`,
+          explanation: 'Bộ chọn `.khung > p` chỉ tác động lên Đoạn A (con cấp 1), bỏ qua Đoạn B (cháu). Trong khi `.khung span` tác động tới mọi `<span>` ở bất kỳ độ sâu nào bên trong `.khung`.'
+        }
+      },
+      {
+        id: 'lop-gia-pseudo-classes',
+        title: '3. Lớp giả (Pseudo-classes)',
+        paragraphs: [
+          '**Lớp giả (Pseudo-class)** bắt đầu bằng **một dấu hai chấm** (`:`) đặt ngay sau bộ chọn (`bo_chon:ten_lop_gia`). Nó dùng để định kiểu cho phần tử khi ở một **trạng thái tương tác đặc biệt** hoặc **vị trí cụ thể** trong cấu trúc HTML mà bạn không cần thêm class thủ công.'
+        ],
+        table: {
+          caption: 'Các lớp giả (Pseudo-classes) phổ biến nhất trong CSS',
+          headers: ['Lớp giả', 'Nhóm', 'Khi nào được kích hoạt?'],
+          rows: [
+            ['`:hover`', 'Tương tác', 'Khi người dùng rê con trỏ chuột lên phần tử'],
+            ['`:focus`', 'Tương tác', 'Khi ô nhập liệu hoặc nút đang nhận tiêu điểm (click hoặc phím Tab)'],
+            ['`:active`', 'Tương tác', 'Khoảnh khắc người dùng đang bấm giữ chuột vào phần tử'],
+            ['`:checked`', 'Biểu mẫu', 'Khi ô `<input type="checkbox">` hoặc `radio` đang được tích chọn'],
+            ['`:first-child` / `:last-child`', 'Vị trí con', 'Phần tử con đầu tiên hoặc cuối cùng trong cùng một thẻ cha'],
+            ['`:nth-child(even/odd/n)`', 'Vị trí con', 'Các phần tử con ở vị trí chẵn (`even`), lẻ (`odd`) hoặc thứ `n`'],
+            ['`:not(bo_chon)`', 'Loại trừ', 'Chọn các phần tử KHÔNG khớp với bộ chọn bên trong ngoặc']
+          ]
+        },
+        example: {
+          id: 'mini-css-pseudo-classes',
+          title: 'Ví dụ: Lớp giả tương tác (:hover, :focus, :checked) và vị trí (:first-child, :nth-child)',
+          caption: 'Thử rê chuột vào từng dòng danh sách, bấm vào ô nhập và tích vào ô chọn để xem lớp giả hoạt động:',
+          code: `<style>
+  .ds-hoc-sinh li { padding: 6px 10px; transition: background 0.2s; }
+  .ds-hoc-sinh li:first-child { font-weight: bold; color: #1d4ed8; }
+  .ds-hoc-sinh li:nth-child(even) { background-color: #f1f5f9; }
+  .ds-hoc-sinh li:hover { background-color: #dbeafe; cursor: pointer; }
+
+  .o-nhap { padding: 6px 10px; border: 2px solid #cbd5e1; border-radius: 6px; outline: none; }
+  .o-nhap:focus { border-color: #2563eb; background-color: #eff6ff; }
+
+  input[type="checkbox"]:checked + span { color: #16a34a; font-weight: bold; text-decoration: line-through; }
+</style>
+
+<ul class="ds-hoc-sinh">
+  <li>1. Minh Anh (:first-child — luôn in đậm xanh)</li>
+  <li>2. Gia Bảo (:nth-child(even) — hàng chẵn nền xám)</li>
+  <li>3. Thảo Vy (rê chuột để thấy :hover)</li>
+  <li>4. Đức Huy (hàng chẵn nền xám)</li>
+</ul>
+<p><input class="o-nhap" type="text" placeholder="Bấm vào để thử :focus..."></p>
+<label><input type="checkbox"> <span>Hoàn thành bài tập CSS (:checked)</span></label>`,
+          explanation: 'Chỉ cần một dấu hai chấm `:`, CSS tự động bắt trạng thái `:hover`, `:focus`, `:checked` và tự nhận biết hàng đầu tiên (`:first-child`), hàng chẵn (`:nth-child(even)`) mà HTML không cần khai báo thêm class.'
+        },
+        callout: {
+          type: 'info',
+          title: 'Phân biệt Lớp giả (:) và Phần tử giả (::)',
+          content: 'Bên cạnh lớp giả dùng **1 dấu hai chấm** (`:`) như `:hover`, `:nth-child(2)`, CSS còn có **Phần tử giả (Pseudo-element)** dùng **2 dấu hai chấm** (`::`) để định kiểu một phần nội dung hoặc chèn nội dung trang trí mà không có trong HTML, ví dụ: `p::first-letter` (chữ cái đầu to lên), `p::first-line` (dòng đầu tiên), `::selection` (màu khi bôi đen chữ), `::before` và `::after` (chèn ký hiệu trước/sau nội dung).'
+        }
+      },
+      {
+        id: 'lop-neo-anchor',
+        title: '4. Lớp neo (Anchor Pseudo-classes & :target)',
+        paragraphs: [
+          'Trong HTML, thẻ <a> viết tắt của Anchor (thẻ neo) và `#id` dùng để tạo liên kết neo trong trang. Trong CSS, nhóm **lớp neo** gồm các lớp giả chuyên biệt dành cho trạng thái thẻ neo `<a>` và điểm neo `:target`:',
+          '1. **Các lớp giả trạng thái thẻ neo** <a> **(Anchor Pseudo-classes)**: `:link` (chưa từng truy cập), `:visited` (đã từng nhấp vào), `:hover` (rê chuột qua), `:active` (đang nhấn giữ). Bắt buộc viết đúng thứ tự **LoVe HAte** (`:link` → `:visited` → `:hover` → `:active`).',
+          '2. **Lớp neo điểm đích** `:target`: Khi người dùng bấm vào một liên kết neo (như `href="#chuong-2"`), phần tử có `id="chuong-2"` trở thành mục tiêu đang được neo tới và khớp với bộ chọn `:target` để tự động làm nổi bật vùng nội dung đó!'
+        ],
+        table: {
+          caption: 'Bảng các lớp neo (Anchor Pseudo-classes & :target)',
+          headers: ['Lớp neo', 'Ý nghĩa', 'Ví dụ áp dụng'],
+          rows: [
+            ['`a:link`', 'Liên kết neo chưa từng được bấm truy cập', '`a:link { color: #2563eb; }`'],
+            ['`a:visited`', 'Liên kết neo đã từng được mở trước đó', '`a:visited { color: #7c3aed; }`'],
+            ['`a:hover`', 'Khi rê con trỏ chuột lên liên kết neo', '`a:hover { color: #dc2626; }`'],
+            ['`a:active`', 'Tại thời điểm đang nhấn giữ chuột vào liên kết', '`a:active { color: #f59e0b; }`'],
+            ['`:target`', 'Phần tử có `id` khớp với `#id` đang được neo tới trên URL', '`.muc:target { background: #fef9c3; }`']
+          ]
+        },
+        example: {
+          id: 'mini-css-anchor-target',
+          title: 'Ví dụ: Lớp neo thẻ <a> (LoVe HAte) và điểm neo :target',
+          caption: 'Bấm vào các liên kết neo bên dưới để quan sát cả màu thẻ <a> lẫn khung đích :target tự động phát sáng:',
+          code: `<style>
+  /* 1. Lớp giả thẻ neo theo đúng thứ tự LoVe HAte */
+  .link-neo:link { color: #2563eb; text-decoration: none; font-weight: 600; }
+  .link-neo:visited { color: #7c3aed; }
+  .link-neo:hover { color: #dc2626; text-decoration: underline; }
+  .link-neo:active { color: #d97706; }
+
+  /* 2. Lớp giả :target làm nổi bật đúng mục đang được neo tới */
+  .vung-noi-dung { padding: 10px 14px; margin-top: 8px; border: 1px solid #cbd5e1; border-radius: 8px; }
+  .vung-noi-dung:target {
+    background-color: #fef9c3;
+    border: 2px solid #eab308;
+  }
+</style>
+
+<p>
+  Chuyển nhanh tới:
+  <a class="link-neo" href="#muc-a">Mục A</a> |
+  <a class="link-neo" href="#muc-b">Mục B</a>
+</p>
+
+<div id="muc-a" class="vung-noi-dung"><strong>Mục A:</strong> Nội dung giới thiệu chung.</div>
+<div id="muc-b" class="vung-noi-dung"><strong>Mục B:</strong> Nội dung phần bài tập CSS.</div>`,
+          explanation: 'Các liên kết tuân thủ thứ tự LoVe HAte (`:link` → `:visited` → `:hover` → `:active`). Khi bạn bấm vào "Mục B", `#muc-b` khớp với `.vung-noi-dung:target` và ngay lập tức đổi sang nền vàng nổi bật.'
         }
       },
       {
         id: 'do-uu-tien-specificity',
-        title: '2. Thứ tự ưu tiên (Specificity) và Xung đột CSS',
+        title: '5. Mức độ ưu tiên (Specificity) và Xung đột CSS',
         paragraphs: [
-          'Khi có hai hoặc nhiều quy tắc CSS cùng áp dụng lên một phần tử nhưng cho ra giá trị khác nhau (ví dụ một bên bảo chữ đỏ, một bên bảo chữ xanh), trình duyệt sẽ giải quyết thế nào?',
-          'Trình duyệt sẽ tính điểm độ ưu tiên theo thứ bậc từ cao xuống thấp như sau:'
+          'Khi có hai hoặc nhiều quy tắc CSS cùng tác động lên một phần tử và chỉnh cùng một thuộc tính (ví dụ một bên bảo chữ đỏ, một bên bảo chữ xanh), trình duyệt sẽ quyết định quy tắc chiến thắng dựa vào **Mức độ ưu tiên (Specificity)**.',
+          'Trình duyệt tính điểm độ ưu tiên theo thứ bậc từ cao xuống thấp như bảng dưới đây:'
         ],
+        table: {
+          caption: 'Thứ tự mức độ ưu tiên (Specificity) từ cao xuống thấp',
+          headers: ['Thứ bậc', 'Loại bộ chọn / Cách viết', 'Trọng số minh họa', 'Ví dụ'],
+          rows: [
+            ['1 (Cao nhất)', 'Từ khóa `!important`', 'Ghi đè đặc biệt (tránh lạm dụng)', '`color: red !important;`'],
+            ['2', 'Inline CSS (`style="..."`)', '1000 điểm `(1,0,0,0)`', '`<p style="color: green;">`'],
+            ['3', 'ID Selector (`#id`)', '100 điểm `(0,1,0,0)`', '`#tieu-de { color: purple; }`'],
+            ['4', 'Class (`.class`), Lớp giả (`:hover`), Thuộc tính (`[type]`)', '10 điểm `(0,0,1,0)`', '`.noi-bat { color: blue; }`'],
+            ['5', 'Thẻ HTML (`p`, `h1`) & Phần tử giả (`::before`)', '1 điểm `(0,0,0,1)`', '`p { color: gray; }`'],
+            ['6 (Thấp nhất)', 'Bộ chọn toàn cục (`*`) & Kế thừa từ thẻ cha', '0 điểm `(0,0,0,0)`', '`* { box-sizing: border-box; }`']
+          ]
+        },
         bulletPoints: [
-          '1. Inline Style (viết thẳng trong style="..."): 1000 điểm (Ưu tiên cực cao).',
-          '2. ID Selector (#id): 100 điểm.',
-          '3. Class Selector (.class) & Pseudo-class (:hover): 10 điểm.',
-          '4. Element Selector (thẻ p, h1, div): 1 điểm.',
-          '5. Nếu hai bộ chọn có cùng điểm ưu tiên: Quy tắc nào được viết SAU CÙNG trong file CSS sẽ chiến thắng (nguyên lý "xếp tầng" Cascading).'
+          'Cộng dồn độ ưu tiên khi kết hợp: Ví dụ `#header .menu a` có 1 ID + 1 Class + 1 Thẻ = `100 + 10 + 1 = 111` điểm, mạnh hơn `.menu a` (`10 + 1 = 11` điểm).',
+          'Quy tắc xếp tầng (Cascading): Nếu hai quy tắc có **cùng số điểm ưu tiên**, quy tắc nào được viết **SAU CÙNG** trong tệp CSS sẽ chiến thắng.',
+          'Quy tắc kế thừa (Inheritance): Thẻ con tự thừa hưởng các thuộc tính chữ (như `color`, `font-family`) từ thẻ cha nếu không có quy tắc riêng ghi đè.'
         ],
+        example: {
+          id: 'mini-css-specificity',
+          title: 'Ví dụ: Thử thách "Đoạn chữ này sẽ có màu gì?"',
+          caption: 'Cùng một thẻ <p> chịu 4 quy tắc CSS xung đột nhau — quan sát quy tắc điểm cao nhất chiến thắng:',
+          code: `<style>
+  /* Viết ở dưới cùng nhưng chỉ dùng bộ chọn thẻ (1 điểm) */
+  #doan-thu-nghiem { color: #7c3aed; } /* 100 điểm: ID */
+  p.chu-xanh       { color: #2563eb; } /* 11 điểm: 1 thẻ + 1 class */
+  .chu-xanh        { color: #059669; } /* 10 điểm: 1 class */
+  p                { color: #dc2626; } /* 1 điểm: 1 thẻ (dù viết cuối vẫn thua!) */
+</style>
+
+<p id="doan-thu-nghiem" class="chu-xanh">
+  1. Đoạn này có màu TÍM (#7c3aed) vì #id (100 điểm) thắng cả .class (10 điểm) và p (1 điểm).
+</p>
+<p class="chu-xanh">
+  2. Đoạn này có màu XANH DƯƠNG (#2563eb) vì p.chu-xanh (11 điểm) thắng .chu-xanh (10 điểm).
+</p>
+<p id="doan-inline" class="chu-xanh" style="color: #ea580c;">
+  3. Đoạn này có màu CAM (#ea580c) vì Inline style (1000 điểm) thắng cả #id!
+</p>`,
+          explanation: 'Dù thẻ `p` màu đỏ được viết ở dòng cuối cùng, nó chỉ có 1 điểm nên không thắng nổi `.chu-xanh` (10 điểm), `p.chu-xanh` (11 điểm), `#doan-thu-nghiem` (100 điểm) hay Inline `style="..."` (1000 điểm)!'
+        },
         callout: {
           type: 'warning',
           title: 'Tránh lạm dụng !important',
@@ -576,12 +881,17 @@ export const cssLessons: Lesson[] = [
         mistake: 'Quên dấu chấm (.) khi gọi class hoặc quên dấu thăng (#) khi gọi id trong CSS.',
         cause: 'Gõ ten-lop { ... } thay vì .ten-lop { ... }.',
         solution: 'Nếu thiếu dấu chấm, trình duyệt sẽ coi đó là tên thẻ HTML <ten-lop> và không áp dụng được.'
+      },
+      {
+        mistake: 'Nghĩ rằng quy tắc CSS viết ở cuối tệp luôn luôn thắng quy tắc viết ở trên.',
+        cause: 'Quên xét điểm mức độ ưu tiên (Specificity) giữa ID, Class và Thẻ.',
+        solution: 'Quy tắc viết sau chỉ thắng khi hai bộ chọn có CÙNG điểm ưu tiên. Một `#id` (100 điểm) viết ở đầu tệp vẫn thắng thẻ `p` (1 điểm) viết ở cuối tệp.'
       }
     ],
     keyTakeaways: [
-      'Dùng class (.) cho các thành phần tái sử dụng nhiều nơi (nút bấm, thẻ card, danh sách).',
-      'Dùng id (#) cho thành phần độc nhất vô nhị trên trang.',
-      'Bộ chọn có độ ưu tiên cao hơn sẽ chiến thắng khi xảy ra xung đột thuộc tính.'
+      'Dùng class (.) cho các thành phần tái sử dụng nhiều nơi (nút bấm, thẻ card) và có thể gắn nhiều class lên cùng 1 thẻ; dùng id (#) cho thành phần duy nhất trên trang.',
+      'Lớp giả dùng 1 dấu hai chấm (`:hover`, `:focus`, `:nth-child`) để chọn theo trạng thái/vị trí; lớp neo (`:link`, `:visited`, `:hover`, `:active`, `:target`) định kiểu cho thẻ neo <a> và điểm neo `#id`.',
+      'Thứ tự ưu tiên từ cao xuống thấp: Inline (1000) > ID (100) > Class/Lớp giả (10) > Thẻ HTML/Phần tử giả (1).'
     ]
   },
   {
@@ -600,9 +910,9 @@ export const cssLessons: Lesson[] = [
     sections: [
       {
         id: 'cac-trang-thai-link',
-        title: '1. Năm trạng thái tương tác của thẻ <a>',
+        title: '1. Năm trạng thái tương tác của thẻ neo <a>',
         paragraphs: [
-          'Thẻ liên kết <a> là phần tử tương tác nhiều nhất trên web. CSS cho phép bạn thay đổi hình thức theo từng trạng thái người dùng tương tác:'
+          'Thẻ liên kết <a> (thẻ neo) là phần tử tương tác nhiều nhất trên web. CSS cung cấp các **lớp neo** (lớp giả cho thẻ neo) giúp thay đổi hình thức theo từng trạng thái tương tác của người dùng:'
         ],
         bulletPoints: [
           'a:link: Trạng thái liên kết bình thường khi chưa từng được nhấp chuột.',
@@ -610,19 +920,53 @@ export const cssLessons: Lesson[] = [
           'a:hover: Khi người dùng rê con trỏ chuột lướt qua liên kết.',
           'a:focus: Khi liên kết được chọn bằng bàn phím (nhấn phím Tab) - cực kỳ quan trọng cho tiêu chuẩn tiếp cận.',
           'a:active: Khoảnh khắc người dùng đang nhấn giữ chuột xuống trên liên kết.'
-        ]
+        ],
+        example: {
+          id: 'mini-css-link-states',
+          title: 'Ví dụ: Các trạng thái lớp neo :link, :visited, :hover, :focus, :active',
+          caption: 'Rê chuột, bấm phím Tab và nhấn giữ chuột lên liên kết để kiểm tra 5 trạng thái:',
+          code: `<style>
+  .lien-ket-mau:link { color: #2563eb; text-decoration: none; font-weight: 600; }
+  .lien-ket-mau:visited { color: #7c3aed; }
+  .lien-ket-mau:hover { color: #dc2626; text-decoration: underline; }
+  .lien-ket-mau:focus { outline: 2px solid #f59e0b; outline-offset: 3px; border-radius: 3px; }
+  .lien-ket-mau:active { color: #ffffff; background-color: #dc2626; padding: 2px 6px; }
+</style>
+
+<p>Hãy tương tác với liên kết sau: <a href="#test-link" class="lien-ket-mau">Khám phá bài học CSS</a></p>`,
+          explanation: 'Khi rê chuột, chữ chuyển đỏ có gạch chân (`:hover`); khi bấm Tab, khung viền cam hiện lên (`:focus`); khi nhấn giữ chuột, nền đỏ chữ trắng xuất hiện (`:active`).'
+        }
       },
       {
         id: 'quy-tac-love-hate',
-        title: '2. Quy tắc thứ tự khai báo: LoVe HAte',
+        title: '2. Quy tắc thứ tự LoVe HAte và lớp neo :target',
         paragraphs: [
-          'Để các trạng thái hoạt động chính xác và không bị đè nhau, bạn BẮT BUỘC phải viết các quy tắc CSS theo đúng thứ tự kinh điển sau:',
+          'Để các trạng thái của thẻ neo hoạt động chính xác và không bị đè nhau, bạn BẮT BUỘC phải viết các quy tắc CSS theo đúng thứ tự kinh điển sau:',
           '1. L - :link',
           '2. V - :visited',
           '3. H - :hover',
           '4. A - :active',
-          'Mẹo ghi nhớ từ tiếng Anh: LoVe HAte (Yêu - Ghét). Nếu bạn viết :hover trước :link, trạng thái hover sẽ bị mất tác dụng hoàn toàn!'
+          'Mẹo ghi nhớ từ tiếng Anh: LoVe HAte (Yêu - Ghét). Nếu bạn viết :hover trước :link, trạng thái hover sẽ bị mất tác dụng hoàn toàn! Ngoài ra, khi làm liên kết neo trong trang (`href="#muc-2"`), bạn có thể kết hợp lớp giả `:target` để làm sáng mục đích khi người dùng nhảy tới.'
         ],
+        example: {
+          id: 'mini-css-link-target',
+          title: 'Ví dụ: Kết hợp liên kết neo #id với lớp giả :target',
+          caption: 'Bấm vào một liên kết ở mục lục để thấy khung nội dung đích tự động sáng lên nhờ :target:',
+          code: `<style>
+  .muc-luc a:link, .muc-luc a:visited { color: #0369a1; text-decoration: none; margin-right: 10px; }
+  .muc-luc a:hover { color: #0284c7; text-decoration: underline; }
+  .ghi-chu { padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 8px; margin-top: 8px; }
+  .ghi-chu:target { background-color: #ecfeff; border-color: #06b6d4; }
+</style>
+
+<div class="muc-luc">
+  <a href="#luu-y-1">Xem Lưu ý 1</a>
+  <a href="#luu-y-2">Xem Lưu ý 2</a>
+</div>
+<div id="luu-y-1" class="ghi-chu"><strong>Lưu ý 1:</strong> Đặt :link và :visited trước :hover và :active.</div>
+<div id="luu-y-2" class="ghi-chu"><strong>Lưu ý 2:</strong> Lớp neo :target tự chọn phần tử có id trùng với #id trên địa chỉ.</div>`,
+          explanation: 'Kết hợp bộ chọn lớp neo trên `<a>` cùng `:target` trên phần tử có `id` giúp điều hướng nội bộ vừa rõ ràng vừa trực quan.'
+        },
         callout: {
           type: 'tip',
           title: 'Xóa gạch chân liên kết',
@@ -635,7 +979,29 @@ export const cssLessons: Lesson[] = [
         paragraphs: [
           'Bằng cách thêm padding, background-color, border-radius và display: inline-block, bạn có thể biến bất kỳ thẻ <a> nào thành một nút bấm tuyệt đẹp.',
           'Đặc biệt, thuộc tính transition: all 0.2s ease giúp màu sắc chuyển đổi êm ái, mượt mà thay vì giật cục.'
-        ]
+        ],
+        example: {
+          id: 'mini-css-link-button',
+          title: 'Ví dụ: Biến thẻ <a> thành nút bấm hiện đại',
+          caption: 'Dùng display: inline-block và transition để tạo nút bấm mượt mà từ thẻ liên kết:',
+          code: `<style>
+  .nut-link {
+    display: inline-block;
+    background-color: #059669;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  .nut-link:hover { background-color: #047857; transform: translateY(-2px); }
+  .nut-link:active { transform: translateY(0); }
+</style>
+
+<a href="#bat-dau" class="nut-link">Đăng ký tham gia CLB →</a>`,
+          explanation: 'Thuộc tính `display: inline-block` cho phép thẻ `<a>` nhận đầy đủ `padding` bốn chiều và hiệu ứng `transform` khi hover/active.'
+        }
       }
     ],
     codeExamples: [
@@ -999,55 +1365,193 @@ export const cssLessons: Lesson[] = [
     id: 'css-9',
     track: 'css',
     order: 9,
-    title: 'Định kiểu phần tử div để tạo bố cục',
+    title: 'Định kiểu div và bố cục Flexbox',
     slug: 'dinh-kieu-phan-tu-div-de-tao-bo-cuc',
-    description: 'Sử dụng khối đa năng div, phân biệt display block và inline-block, làm chủ mô hình dàn trang hiện đại Flexbox và giới thiệu sơ lược CSS Grid.',
-    estimatedMinutes: 25,
+    description: 'Sử dụng khối đa năng div, phân biệt display block/inline/inline-block, làm chủ toàn diện mô hình dàn trang Flexbox (Container & Items: trục chính, trục phụ, flex-direction, justify-content, align-items, flex-wrap, flex, order) và giới thiệu CSS Grid.',
+    estimatedMinutes: 30,
     objectives: [
-      'Hiểu bản chất của thẻ <div> là chiếc hộp chứa đa năng (generic container).',
-      'Phân biệt sự khác nhau giữa display: block, inline và inline-block.',
-      'Làm chủ các thuộc tính cốt lõi của Flexbox: display: flex, justify-content, align-items, gap.',
-      'Hiểu khái niệm lưới hai chiều CSS Grid thông qua grid-template-columns.'
+      'Hiểu bản chất của thẻ <div> và phân biệt rõ display: block, inline, inline-block, none.',
+      'Nắm vững khái niệm Trục chính (Main Axis) và Trục phụ (Cross Axis) trong Flexbox.',
+      'Làm chủ thuộc tính vùng chứa cha (flex-direction, justify-content, align-items, flex-wrap, gap) và phần tử con (flex, align-self, order).',
+      'Hiểu cách tạo lưới hai chiều nhanh gọn với CSS Grid thông qua grid-template-columns.'
     ],
     sections: [
       {
         id: 'the-div-va-display',
-        title: '1. Thẻ <div> và thuộc tính display',
+        title: '1. Thẻ <div> và các chế độ hiển thị (display)',
         paragraphs: [
-          'Thẻ <div> (viết tắt của Division) là một phần tử khối thuần túy, không có ý nghĩa ngữ nghĩa cụ thể nhưng lại là công cụ quan trọng nhất để gom nhóm các phần tử và chia cột bố cục trang web.',
-          'Các giá trị display cơ bản:'
+          'Thẻ <div> (viết tắt của Division) là một phần tử khối thuần túy, dùng để gom nhóm các phần tử và chia vùng bố cục trang web.',
+          'Mỗi thẻ HTML đều có thuộc tính display mặc định quy định cách nó chiếm chỗ trên màn hình:'
         ],
-        bulletPoints: [
-          'display: block (mặc định của div, p, h1): Luôn bắt đầu trên dòng mới và chiếm trọn 100% chiều rộng có thể.',
-          'display: inline (mặc định của span, a, strong): Chỉ chiếm chiều rộng vừa khít nội dung, không thể thiết lập width/height.',
-          'display: inline-block: Nằm cùng hàng với các phần tử khác nhưng VẪN thiết lập được width và height.'
-        ]
+        table: {
+          caption: 'So sánh các giá trị display cơ bản',
+          headers: ['Giá trị', 'Thẻ mặc định tiêu biểu', 'Hành vi hiển thị', 'Đặt được width / height?'],
+          rows: [
+            ['`block`', '`<div>`, `<p>`, `<h1>`', 'Luôn xuống dòng mới, chiếm hết 100% chiều ngang', 'Có'],
+            ['`inline`', '`<span>`, `<a>`, `<strong>`', 'Nằm cùng hàng, chỉ rộng vừa khít nội dung', 'Không'],
+            ['`inline-block`', '`(tùy biến bằng CSS)`', 'Nằm cùng hàng như `inline` nhưng chỉnh được kích thước như `block`', 'Có'],
+            ['`none`', '`(ẩn phần tử)`', 'Ẩn hoàn toàn phần tử và không chiếm chỗ trên trang', '—']
+          ]
+        },
+        example: {
+          id: 'mini-css-display',
+          title: 'Ví dụ: So sánh display: block, inline và inline-block',
+          caption: 'Quan sát cách 3 hộp thẻ <span> thay đổi hành vi khi đổi giá trị display:',
+          code: `<style>
+  .box { background: #dbeafe; border: 1px solid #2563eb; padding: 6px; margin: 4px; width: 140px; }
+  .d-block { display: block; }
+  .d-inline { display: inline; background: #fef3c7; border-color: #d97706; }
+  .d-inline-block { display: inline-block; background: #dcfce7; border-color: #16a34a; }
+</style>
+
+<span class="box d-block">display: block (rộng 140px, tự xuống dòng)</span>
+<span class="box d-inline">display: inline (bỏ qua width 140px)</span>
+<span class="box d-inline-block">inline-block 1 (140px)</span>
+<span class="box d-inline-block">inline-block 2 (140px)</span>`,
+          explanation: 'Các thẻ `inline-block` vừa xếp cạnh nhau trên cùng một hàng, vừa giữ đúng chiều rộng `140px`; còn `inline` phớt lờ thuộc tính `width`.'
+        }
       },
       {
         id: 'flexbox-hien-dai',
-        title: '2. Làm chủ bố cục 1 chiều với Flexbox',
+        title: '2. Flexbox (Phần 1): Trục chính, trục phụ và Vùng chứa cha (Flex Container)',
         paragraphs: [
-          'Flexbox là công nghệ dàn trang được yêu thích nhất thế giới hiện nay. Chỉ cần đặt display: flex; lên phần tử cha (Flex Container), các phần tử con (Flex Items) sẽ tự động nằm cùng hàng ngang một cách thông minh.'
+          'Flexbox (Flexible Box Layout) là mô hình dàn trang 1 chiều linh hoạt nhất hiện nay. Khi khai báo `display: flex;` cho **phần tử cha (Flex Container)**, tất cả phần tử con trực tiếp bên trong trở thành **Flex Items**.',
+          'Bí quyết làm chủ Flexbox là hiểu **2 trục tọa độ**: mặc định **Trục chính (Main Axis)** nằm ngang từ trái sang phải (`flex-direction: row`), còn **Trục phụ (Cross Axis)** vuông góc theo chiều dọc từ trên xuống dưới. Nếu đổi `flex-direction: column`, hai trục này hoán đổi cho nhau!'
         ],
         table: {
-          caption: 'Các thuộc tính Flexbox cốt lõi trên phần tử cha',
+          caption: 'Các thuộc tính Flexbox cốt lõi trên phần tử cha (Container)',
           headers: ['Thuộc tính', 'Giá trị phổ biến', 'Ý nghĩa'],
           rows: [
-            ['display', 'flex', 'Bật chế độ Flexbox'],
-            ['justify-content', 'center, space-between, space-around', 'Căn chỉnh vị trí các cột theo trục ngang'],
-            ['align-items', 'center, stretch, flex-start', 'Căn chỉnh vị trí theo trục dọc'],
-            ['gap', '10px, 20px, 1.5rem', 'Khoảng cách trống giữa các cột (không cần tính margin thủ công)'],
-            ['flex-wrap', 'wrap, nowrap', 'Cho phép các cột tự động rớt xuống dòng khi hết chỗ']
+            ['`display`', '`flex`, `inline-flex`', 'Kích hoạt chế độ Flexbox cho phần tử cha'],
+            ['`flex-direction`', '`row` (ngang), `column` (dọc), `row-reverse`', 'Chọn hướng của Trục chính (hàng ngang hoặc cột dọc)'],
+            ['`justify-content`', '`flex-start`, `center`, `flex-end`, `space-between`, `space-around`, `space-evenly`', 'Căn chỉnh và phân bổ khoảng trống dọc theo **Trục chính**'],
+            ['`align-items`', '`stretch`, `center`, `flex-start`, `flex-end`', 'Căn chỉnh vị trí các phần tử con theo **Trục phụ**'],
+            ['`flex-wrap`', '`nowrap` (mặc định), `wrap`', 'Cho phép phần tử con tự rớt xuống dòng khi hết chiều ngang'],
+            ['`gap`', '`12px`, `1rem`, `12px 20px`', 'Khoảng cách trống giữa các phần tử con (không cần margin thủ công)']
           ]
+        },
+        example: {
+          id: 'mini-css-flex-container',
+          title: 'Ví dụ: Căn chỉnh thanh điều hướng & căn giữa hoàn hảo với Flexbox',
+          caption: 'Dùng justify-content: space-between để đẩy 2 nhóm sang 2 đầu và align-items: center để căn giữa dọc:',
+          code: `<style>
+  .thanh-nav {
+    display: flex;
+    justify-content: space-between; /* Đẩy logo sang trái, menu sang phải */
+    align-items: center;            /* Căn giữa theo chiều dọc */
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #1e3a8a;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+  }
+  .nhom-nut { display: flex; gap: 10px; }
+  .nhom-nut span { background: #3b82f6; padding: 6px 12px; border-radius: 6px; font-size: 14px; }
+
+  .khung-giua {
+    display: flex;
+    justify-content: center; /* Giữa ngang */
+    align-items: center;     /* Giữa dọc */
+    height: 110px;
+    margin-top: 12px;
+    background: #eff6ff;
+    border: 2px dashed #3b82f6;
+    border-radius: 8px;
+  }
+</style>
+
+<div class="thanh-nav">
+  <strong>CLB Tin Học</strong>
+  <div class="nhom-nut"><span>Trang chủ</span><span>Bài học</span><span>Liên hệ</span></div>
+</div>
+<div class="khung-giua"><strong>Căn giữa tuyệt đối ngang & dọc chỉ với 3 dòng Flexbox!</strong></div>`,
+          explanation: 'Kết hợp `display: flex`, `justify-content: center` và `align-items: center` là công thức ngắn gọn nhất để căn giữa một khối theo cả chiều ngang lẫn chiều dọc.'
+        }
+      },
+      {
+        id: 'flexbox-items',
+        title: '3. Flexbox (Phần 2): Co giãn và sắp xếp Phần tử con (Flex Items)',
+        paragraphs: [
+          'Ngoài việc điều khiển ở thẻ cha, Flexbox còn cho phép bạn đặt thuộc tính trực tiếp lên từng **phần tử con (Flex Item)** để chia tỷ lệ độ rộng, thay đổi thứ tự hoặc căn lề riêng:'
+        ],
+        table: {
+          caption: 'Các thuộc tính Flexbox áp dụng cho phần tử con (Flex Items)',
+          headers: ['Thuộc tính', 'Giá trị mẫu', 'Ý nghĩa'],
+          rows: [
+            ['`flex-grow`', '`0` (mặc định), `1`, `2`', 'Hệ số chia thêm phần không gian trống còn dư (ví dụ `flex-grow: 2` nhận phần dư gấp đôi `1`)'],
+            ['`flex-shrink`', '`1` (mặc định), `0`', 'Khả năng co lại khi thiếu chỗ (`0` = giữ nguyên, không cho bị bóp méo)'],
+            ['`flex-basis`', '`auto`, `200px`, `30%`', 'Kích thước khởi điểm mong muốn của item trước khi chia khoảng trống'],
+            ['`flex` (viết tắt)', '`flex: 1;` hoặc `flex: 1 1 250px;`', 'Gộp `flex-grow`, `flex-shrink` và `flex-basis` trên 1 dòng gọn gàng'],
+            ['`align-self`', '`flex-start`, `center`, `flex-end`', 'Cho phép 1 item con tự căn lề riêng theo trục phụ, ghi đè `align-items` của cha'],
+            ['`order`', '`-1`, `0` (mặc định), `1`, `2`', 'Đổi thứ tự hiển thị của item mà không cần sửa thứ tự thẻ HTML']
+          ]
+        },
+        example: {
+          id: 'mini-css-flex-items',
+          title: 'Ví dụ: Chia tỷ lệ cột bằng flex và đổi vị trí bằng order, align-self',
+          caption: 'Quan sát cách flex: 2 rộng gấp đôi flex: 1 và order: -1 đưa phần tử lên đầu:',
+          code: `<style>
+  .hang-flex {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    height: 110px;
+    background: #f1f5f9;
+    padding: 10px;
+    border-radius: 8px;
+  }
+  .cot { background: #ffffff; border: 1px solid #cbd5e1; padding: 10px; border-radius: 6px; }
+  .cot-1 { flex: 1; }
+  .cot-2 { flex: 2; background: #dbeafe; border-color: #3b82f6; } /* Rộng gấp đôi .cot-1 */
+  .cot-3 { flex: 1; align-self: flex-end; order: -1; background: #fef3c7; border-color: #d97706; }
+</style>
+
+<div class="hang-flex">
+  <div class="cot cot-1">Cột 1 (flex: 1)</div>
+  <div class="cot cot-2">Cột 2 (flex: 2 — chiếm không gian lớn hơn)</div>
+  <div class="cot cot-3">Cột 3 (order: -1 lên đầu & align-self: flex-end xuống đáy)</div>
+</div>`,
+          explanation: 'Dù Cột 3 được viết cuối cùng trong HTML, thuộc tính `order: -1` đã đưa nó lên vị trí đầu tiên bên trái, còn `align-self: flex-end` giúp nó tự hạ xuống đáy khung cha.'
         }
       },
       {
         id: 'gioi-thieu-grid',
-        title: '3. Giới thiệu sơ lược CSS Grid (Lưới 2 chiều)',
+        title: '4. Giới thiệu sơ lược CSS Grid (Lưới 2 chiều)',
         paragraphs: [
-          'Nếu Flexbox giỏi dàn các phần tử theo 1 hàng hoặc 1 cột, thì CSS Grid là chuyên gia dàn bố cục cả hàng và cột cùng lúc (2 chiều).',
-          'Cú pháp chia 3 cột bằng nhau siêu nhanh: display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;.'
-        ]
+          'Nếu Flexbox giỏi dàn các phần tử theo 1 chiều (1 hàng hoặc 1 cột tự xuống dòng), thì **CSS Grid** là chuyên gia dàn bố cục cả **hàng và cột cùng lúc (2 chiều)**.',
+          'Cú pháp chia lưới 3 cột bằng nhau siêu nhanh: `display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;` (trong đó `1fr` nghĩa là 1 phần bằng nhau của không gian còn lại).'
+        ],
+        example: {
+          id: 'mini-css-grid',
+          title: 'Ví dụ: Lưới 3 cột đều nhau với CSS Grid',
+          caption: 'Chỉ cần 3 dòng CSS trên phần tử cha để tạo lưới thẻ 2 chiều ngay hàng thẳng lối:',
+          code: `<style>
+  .luoi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 cột rộng bằng nhau */
+    gap: 12px;
+  }
+  .o-grid {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 3px solid #0284c7;
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+  }
+</style>
+
+<div class="luoi-grid">
+  <div class="o-grid">Ô 1</div>
+  <div class="o-grid">Ô 2</div>
+  <div class="o-grid">Ô 3</div>
+  <div class="o-grid">Ô 4</div>
+  <div class="o-grid">Ô 5</div>
+  <div class="o-grid">Ô 6</div>
+</div>`,
+          explanation: '`repeat(3, 1fr)` tự chia không gian thành 3 cột bằng nhau; khi có 6 phần tử con, CSS Grid tự động xếp thành 2 hàng × 3 cột cân đối.'
+        }
       }
     ],
     codeExamples: [
@@ -1113,12 +1617,17 @@ export const cssLessons: Lesson[] = [
         mistake: 'Dùng thuộc tính float: left; lỗi thời để chia cột.',
         cause: 'Đọc phải các giáo trình cũ từ chục năm trước.',
         solution: 'Hiện nay tuyệt đối dùng display: flex hoặc display: grid để chia cột bố cục, vừa đơn giản vừa không bị lỗi vỡ khung.'
+      },
+      {
+        mistake: 'Bật `display: flex` nhưng quên thêm `flex-wrap: wrap` cho danh sách nhiều thẻ.',
+        cause: 'Mặc định Flexbox dùng `flex-wrap: nowrap`, ép mọi phần tử con dính trên một hàng và bị tràn ra ngoài màn hình điện thoại.',
+        solution: 'Thêm `flex-wrap: wrap;` (kết hợp `flex: 1 1 250px;`) để các thẻ tự động xuống dòng khi không đủ chỗ.'
       }
     ],
     keyTakeaways: [
       'Thẻ <div> là công cụ cốt lõi để gom nhóm và xây dựng bố cục trang web.',
-      'display: flex giúp dàn hàng ngang các phần tử con cực kỳ linh hoạt.',
-      'Thuộc tính gap giúp tạo khoảng trống giữa các cột nhanh chóng mà không cần tính toán margin phức tạp.'
+      'Trong Flexbox: thuộc tính cha (`flex-direction`, `justify-content`, `align-items`, `flex-wrap`, `gap`) điều khiển toàn hàng/cột; thuộc tính con (`flex`, `align-self`, `order`) tinh chỉnh từng item.',
+      'CSS Grid (`display: grid; grid-template-columns: ...`) mạnh mẽ khi cần chia lưới 2 chiều cả hàng lẫn cột.'
     ]
   },
   {
@@ -1371,6 +1880,277 @@ export const cssLessons: Lesson[] = [
       'Triển khai website là bước đưa sản phẩm lên máy chủ Internet, không phải tính năng của CSS.',
       'File trang chủ luôn phải là index.html nằm ở thư mục gốc.',
       'Sử dụng đường dẫn tương đối và chữ thường không dấu cho mọi tệp tin để đảm bảo không bị lỗi 404 sau khi triển khai.'
+    ]
+  },
+  {
+    id: 'css-12',
+    track: 'css',
+    order: 12,
+    title: 'Giới thiệu các CSS Framework',
+    slug: 'gioi-thieu-cac-css-framework',
+    description: 'Tìm hiểu CSS Framework là gì, phân biệt hai trường phái Component-based (Bootstrap, Bulma) và Utility-first (Tailwind CSS), cách nhúng nhanh qua CDN và lời khuyên học CSS thuần trước khi dùng framework.',
+    estimatedMinutes: 25,
+    objectives: [
+      'Hiểu rõ CSS Framework là gì, ưu điểm và hạn chế so với việc tự viết CSS thuần.',
+      'Phân biệt hai trường phái CSS Framework chính: Component-based (Bootstrap, Bulma) và Utility-first (Tailwind CSS).',
+      'Nhận diện cách nhúng nhanh qua CDN và sử dụng các lớp (class) dựng sẵn của Bootstrap 5 và Tailwind CSS.',
+      'Nhận thức rõ: Phải nắm vững nền tảng CSS thuần (Box Model, Specificity, đơn vị đo, Flexbox) trước khi dùng framework.'
+    ],
+    sections: [
+      {
+        id: 'css-framework-la-gi',
+        title: '1. CSS Framework là gì? Tại sao lập trình viên sử dụng Framework?',
+        paragraphs: [
+          '**CSS Framework** là một bộ thư viện gồm hàng trăm quy tắc CSS (và đôi khi có thêm JavaScript) đã được thiết kế và kiểm thử sẵn. Thay vì phải tự viết lại từ đầu các nút bấm, thanh menu, thẻ card hay lưới chia cột responsive cho mỗi dự án mới, bạn chỉ cần nhúng framework vào và gắn các tên `class` có sẵn vào thẻ HTML.',
+          'Ví dụ thực tế: Ngay chính website học liệu lập trình web mà bạn đang xem cũng được xây dựng giao diện bằng framework **Tailwind CSS**!'
+        ],
+        table: {
+          caption: 'So sánh viết CSS thuần (Vanilla CSS) và dùng CSS Framework',
+          headers: ['Tiêu chí', 'CSS thuần (Vanilla CSS)', 'CSS Framework (Bootstrap, Tailwind...)'],
+          rows: [
+            ['Tốc độ tạo giao diện', 'Chậm hơn vì phải tự viết từng thuộc tính cho mọi thành phần', 'Rất nhanh nhờ hệ thống lưới, màu sắc và class dựng sẵn'],
+            ['Tính đồng nhất', 'Dễ bị lệch cỡ chữ, màu sắc giữa các trang nếu không quy ước kỹ', 'Đồng bộ sẵn bảng màu, khoảng cách (`rem`), kích thước chuẩn'],
+            ['Hiển thị Responsive', 'Tự viết media query hoặc Flexbox/Grid thủ công', 'Hỗ trợ sẵn các tiền tố responsive theo kích thước màn hình'],
+            ['Dung lượng & Kiểm soát', 'Nhẹ tuyệt đối, chỉ chứa đúng mã bạn tự viết', 'Có thể nặng hơn nếu nhúng cả thư viện lớn; cần học quy ước tên class'],
+            ['Khi nào nên dùng?', 'Khi mới học CSS, làm bài tập nền tảng hoặc trang rất nhỏ', 'Khi xây dựng dự án web nhiều trang, ứng dụng web thực tế hoặc làm việc nhóm']
+          ]
+        },
+        example: {
+          id: 'mini-css-framework-concept',
+          title: 'Ví dụ: Hiểu bản chất của Framework thông qua bộ class tiện ích tự tạo',
+          caption: 'Mọi CSS Framework thực chất đều xuất phát từ việc định nghĩa sẵn các class dùng lại gọn nhẹ như dưới đây:',
+          code: `<style>
+  /* Giả lập một "mini framework" gồm các lớp tiện ích & thành phần dùng lại */
+  .d-flex { display: flex; gap: 12px; flex-wrap: wrap; }
+  .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; flex: 1 1 200px; }
+  .btn { display: inline-block; padding: 8px 14px; border-radius: 6px; text-decoration: none; font-weight: 600; }
+  .btn-primary { background: #2563eb; color: #ffffff; }
+  .btn-success { background: #16a34a; color: #ffffff; }
+</style>
+
+<div class="d-flex">
+  <div class="card">
+    <h4 style="margin-top:0;">Khóa HTML5</h4>
+    <a href="#" class="btn btn-primary">Học ngay</a>
+  </div>
+  <div class="card">
+    <h4 style="margin-top:0;">Khóa CSS3</h4>
+    <a href="#" class="btn btn-success">Khám phá</a>
+  </div>
+</div>`,
+          explanation: 'Khi gắn `.btn .btn-primary` hay `.d-flex .card`, HTML trở nên cực kỳ ngắn gọn. CSS Framework chính là phiên bản hoàn chỉnh, đồ sộ và chuẩn hóa cao của ý tưởng này.'
+        }
+      },
+      {
+        id: 'hai-truong-phai-framework',
+        title: '2. Các CSS Framework phổ biến và 2 trường phái thiết kế',
+        paragraphs: [
+          'Thế giới CSS Framework hiện đại được chia làm hai trường phái chính mà học sinh cần phân biệt:'
+        ],
+        bulletPoints: [
+          '1. **Hướng thành phần dựng sẵn (Component-based)**: Cung cấp sẵn các cụm giao diện hoàn chỉnh như `.btn`, `.card`, `.navbar`, `.modal`, `.alert`. Đại diện tiêu biểu: **Bootstrap**, **Bulma**, **Foundation**.',
+          '2. **Hướng lớp tiện ích (Utility-first)**: Mỗi class chỉ làm đúng một nhiệm vụ nhỏ (như `p-4` là padding, `bg-blue-600` là nền xanh, `flex` là Flexbox). Bạn ghép nhiều class nhỏ lại để tự do tạo giao diện riêng không bị rập khuôn. Đại diện tiêu biểu: **Tailwind CSS**.'
+        ],
+        table: {
+          caption: 'Giới thiệu nhanh các CSS Framework nổi bật hiện nay',
+          headers: ['Framework', 'Trường phái', 'Đặc điểm nổi bật', 'Phù hợp với'],
+          rows: [
+            ['**Bootstrap 5**', 'Component-based', 'Phổ biến lâu đời nhất; có hệ thống lưới 12 cột (`row`/`col`), đầy đủ nút, bảng, modal, thanh điều hướng sẵn dùng', 'Học sinh mới làm web nhanh, trang quản trị, bài tập dự án THPT'],
+            ['**Tailwind CSS**', 'Utility-first', 'Xu hướng thịnh hành nhất hiện nay; tùy biến giao diện tự do, kích thước bản build cực nhẹ nhờ loại bỏ class không dùng', 'Dự án React, Next.js, web hiện đại thiết kế giao diện riêng'],
+            ['**Bulma**', 'Component-based', 'Hoàn toàn bằng CSS thuần (không phụ thuộc JavaScript), cú pháp lớp rất dễ đọc như `.is-primary`, `.columns`', 'Người thích phong cách gọn nhẹ, sạch sẽ dựa trên Flexbox'],
+            ['**DaisyUI** (trên Tailwind)', 'Component + Utility', 'Bổ sung các lớp thành phần đẹp như `.btn`, `.card` ngay trên nền Tailwind CSS', 'Kết hợp tốc độ của Bootstrap và sự linh hoạt của Tailwind']
+          ]
+        }
+      },
+      {
+        id: 'lam-quen-bootstrap',
+        title: '3. Làm quen với Bootstrap 5 (Component-based)',
+        paragraphs: [
+          'Để thử nghiệm **Bootstrap 5** mà không cần cài đặt phần mềm phức tạp, bạn chỉ cần gắn 1 thẻ `<link>` CDN vào bên trong phần `<head>` của tệp HTML.',
+          'Bootstrap tổ chức bố cục dựa trên hệ thống lưới 12 cột (`.container` → `.row` → `.col-md-6` hoặc `.col-md-4`) kết hợp sẵn các lớp thành phần như `.btn .btn-primary`, `.alert .alert-info`, `.card`.'
+        ],
+        example: {
+          id: 'mini-css-bootstrap',
+          title: 'Ví dụ: Dựng nhanh thông báo, nút bấm và lưới 2 cột bằng Bootstrap 5',
+          caption: 'Nhúng Bootstrap 5 qua CDN và sử dụng các class .alert, .btn, .row, .col-md-6 (cần kết nối Internet khi chạy thử):',
+          code: `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thử nghiệm Bootstrap 5</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light p-4">
+  <div class="container">
+    <div class="alert alert-primary">Chào mừng bạn đến với Bootstrap 5!</div>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="card p-3 shadow-sm">
+          <h5 class="card-title text-primary">Cột 1: Flexbox & Grid</h5>
+          <p class="card-text">Hệ thống 12 cột tự chia đều trên máy tính và xếp dọc trên điện thoại.</p>
+          <a href="#" class="btn btn-primary btn-sm">Xem chi tiết</a>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card p-3 shadow-sm">
+          <h5 class="card-title text-success">Cột 2: Nút bấm sẵn có</h5>
+          <p class="card-text">Chỉ cần gắn class .btn và .btn-success là có ngay nút bấm hoàn chỉnh.</p>
+          <a href="#" class="btn btn-success btn-sm">Thực hành ngay</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`,
+          explanation: 'Không cần viết một dòng CSS thủ công nào: `.container`, `.row`, `.col-md-6`, `.card`, `.alert` và `.btn` đều do tệp CSS của Bootstrap 5 cung cấp sẵn.'
+        }
+      },
+      {
+        id: 'lam-quen-tailwind',
+        title: '4. Làm quen với Tailwind CSS (Utility-first)',
+        paragraphs: [
+          'Khác với Bootstrap, **Tailwind CSS** không đặt sẵn `.card` hay `.btn`. Thay vào đó, mỗi tên class ánh xạ trực tiếp tới một thuộc tính CSS quen thuộc:',
+          '- `p-6` (`padding: 1.5rem`), `gap-4` (`gap: 1rem`), `rounded-xl` (`border-radius: 0.75rem`)',
+          '- `flex` (`display: flex`), `items-center` (`align-items: center`), `justify-between` (`justify-content: space-between`)',
+          '- `bg-blue-600 text-white hover:bg-blue-700`: thậm chí hỗ trợ cả lớp giả `:hover` ngay trong tên class!'
+        ],
+        example: {
+          id: 'mini-css-tailwind',
+          title: 'Ví dụ: Thiết kế thẻ học liệu bằng Tailwind CSS (Play CDN)',
+          caption: 'Ghép các utility class trực tiếp trên HTML để tạo thẻ card hiện đại (cần kết nối Internet khi chạy thử):',
+          code: `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thử nghiệm Tailwind CSS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 p-6 font-sans">
+  <div class="max-w-md mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-6">
+    <span class="inline-block bg-sky-100 text-sky-700 text-xs font-bold px-3 py-1 rounded-full mb-3">
+      UTILITY-FIRST CSS
+    </span>
+    <h3 class="text-xl font-bold text-slate-900 mb-2">Khám phá Tailwind CSS</h3>
+    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+      Mỗi class như <code class="bg-slate-100 px-1 rounded">p-6</code> hay <code class="bg-slate-100 px-1 rounded">rounded-2xl</code> đại diện trực tiếp cho một quy tắc CSS thuần.
+    </p>
+    <a href="#" class="inline-block bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition">
+      Bắt đầu khám phá →
+    </a>
+  </div>
+</body>
+</html>`,
+          explanation: 'Vì từng class của Tailwind (`p-6`, `text-sm`, `rounded-lg`, `hover:bg-blue-700`) ánh xạ trực tiếp từ CSS thuần, người hiểu rõ CSS thuần sẽ đọc và làm chủ Tailwind rất nhanh.'
+        }
+      },
+      {
+        id: 'luu-y-khi-dung-framework',
+        title: '5. Lời khuyên cho học sinh khi tiếp cận CSS Framework',
+        paragraphs: [
+          'CSS Framework giúp tiết kiệm rất nhiều thời gian, nhưng bạn cần nắm vững các nguyên tắc sau để không bị "lệ thuộc công cụ":'
+        ],
+        bulletPoints: [
+          'Học chắc CSS thuần trước: Nếu chưa hiểu Box Model, đơn vị `rem`/`%`, Flexbox hay Specificity, khi giao diện bị lệch bạn sẽ không biết cách sửa.',
+          'Đọc tài liệu chính thức (Documentation): Mỗi framework đều có trang tra cứu class rất chi tiết (getbootstrap.com, tailwindcss.com, bulma.io).',
+          'Chỉ chọn 1 framework cho 1 dự án: Không nên nhúng đồng thời cả Bootstrap và Tailwind vào cùng một trang web để tránh xung đột tên class và tăng dung lượng tải.'
+        ],
+        callout: {
+          type: 'warning',
+          title: 'CDN chỉ dùng để học tập & thử nghiệm nhanh',
+          content: 'Thẻ `<script src="https://cdn.tailwindcss.com"></script>` của Tailwind Play CDN rất tiện khi học và thử nghiệm. Trong dự án web thực tế đưa lên mạng, lập trình viên sẽ biên dịch qua Vite/PostCSS để chỉ giữ lại đúng các class được dùng, giúp trang web tải cực nhanh.'
+        }
+      }
+    ],
+    codeExamples: [
+      {
+        id: 'vd-css-framework',
+        title: 'Ví dụ tổng hợp: Trang giới thiệu CLB Tin học với Bootstrap 5',
+        description: 'Kết hợp hệ thống lưới container/row/col-md-4, badge và button của Bootstrap 5 để dựng trang giới thiệu 3 cột hoàn chỉnh.',
+        language: 'html',
+        runnable: true,
+        initialCode: `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLB Lập Trình Web - Bootstrap 5</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-dark bg-primary mb-4">
+    <div class="container">
+      <span class="navbar-brand fw-bold">CLB Tin Học THPT</span>
+      <span class="badge bg-light text-primary">Bootstrap 5 Demo</span>
+    </div>
+  </nav>
+
+  <main class="container pb-5">
+    <div class="p-4 mb-4 bg-white rounded-3 border shadow-sm">
+      <h1 class="h3 fw-bold text-primary">Xây dựng giao diện siêu tốc với CSS Framework</h1>
+      <p class="text-secondary mb-3">
+        Trang mẫu này sử dụng hệ thống lưới 12 cột và các lớp thành phần có sẵn của Bootstrap 5.
+      </p>
+      <a href="#lo-trinh" class="btn btn-primary">Xem 3 chặng học tập</a>
+    </div>
+
+    <div id="lo-trinh" class="row g-3">
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <span class="badge bg-primary mb-2">Chặng 1</span>
+            <h2 class="h5 card-title">HTML5 Cơ Bản</h2>
+            <p class="card-text text-muted small">Dựng khung nội dung chuẩn ngữ nghĩa: văn bản, bảng, liên kết và biểu mẫu.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <span class="badge bg-info text-dark mb-2">Chặng 2</span>
+            <h2 class="h5 card-title">CSS3 & Flexbox</h2>
+            <p class="card-text text-muted small">Định kiểu chữ, đơn vị đo, bộ chọn, bố cục Flexbox và làm quen Framework.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <span class="badge bg-warning text-dark mb-2">Chặng 3</span>
+            <h2 class="h5 card-title">JavaScript DOM</h2>
+            <p class="card-text text-muted small">Tạo tương tác động, xử lý sự kiện bấm nút và kiểm tra dữ liệu biểu mẫu.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>`,
+        explanation: 'Với Bootstrap 5, các lớp `.navbar`, `.container`, `.row`, `.col-md-4`, `.card`, `.badge` và `.btn` giúp tạo nhanh một trang có thanh điều hướng, khối giới thiệu và lưới 3 cột tự xếp chồng trên màn hình nhỏ.'
+      }
+    ],
+    commonMistakes: [
+      {
+        mistake: 'Dùng CSS Framework ngay khi chưa hiểu CSS thuần (Box Model, Flexbox, Specificity).',
+        cause: 'Tưởng rằng dùng framework là không cần biết CSS gốc.',
+        solution: 'Khi gặp lỗi giao diện hoặc muốn sửa một chi tiết nhỏ không có sẵn trong framework, bạn vẫn phải dùng kiến thức CSS thuần để xử lý.'
+      },
+      {
+        mistake: 'Quên thẻ `<meta name="viewport" content="width=device-width, initial-scale=1.0">` khi dùng Bootstrap hoặc Tailwind.',
+        cause: 'Sao chép thiếu phần `<head>` của tài liệu HTML5.',
+        solution: 'Luôn có thẻ meta viewport để các lớp responsive (`col-md-4`, `md:flex`) nhận diện đúng kích thước màn hình điện thoại.'
+      },
+      {
+        mistake: 'Nhúng cùng lúc nhiều CSS Framework (ví dụ cả Bootstrap lẫn Tailwind) vào cùng một file HTML.',
+        cause: 'Thấy framework nào cũng hay nên thêm hết vào `<head>`.',
+        solution: 'Mỗi dự án chỉ nên chọn 1 CSS Framework chủ đạo để tránh xung đột tên class (như `.container`, `.collapse`, `.hidden`).'
+      }
+    ],
+    keyTakeaways: [
+      'CSS Framework là bộ thư viện định kiểu dựng sẵn giúp xây dựng giao diện nhanh, đồng nhất và chuẩn Responsive.',
+      'Hai trường phái lớn: Component-based (Bootstrap, Bulma) dùng các thành phần hoàn chỉnh và Utility-first (Tailwind CSS) ghép các lớp tiện ích nhỏ.',
+      'Nắm vững nền tảng CSS thuần (đơn vị đo, độ ưu tiên, Box Model, Flexbox) là chìa khóa để làm chủ mọi CSS Framework.'
     ]
   }
 ];
